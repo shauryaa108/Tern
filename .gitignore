@@ -82,3 +82,4 @@ vcpkg_installed/
 # ==============================
 /AGENTS.md
 /http_server_14_day_checklist.md
+/requirements.txt
