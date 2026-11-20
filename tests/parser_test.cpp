@@ -1,4 +1,4 @@
-#include "../src/http/HttpParser.h"
+#include "http/HttpParser.h"
 
 #include <cassert>
 #include <iostream>

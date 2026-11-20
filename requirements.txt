@@ -1,0 +1,23 @@
+1. Finish HTTP server
+        ↓
+2. Concurrency
+        ↓
+3. Benchmark baseline
+        ↓
+4. Database connection layer
+        ↓
+5. Connection pool
+        ↓
+6. Cache
+        ↓
+7. Application index abstraction
+        ↓
+8. B+ tree
+        ↓
+9. Benchmark B+ tree
+        ↓
+10. Learned-index experiment
+        ↓
+11. Compare everything
+        ↓
+12. Write technical report

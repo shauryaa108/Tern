@@ -1,10 +1,10 @@
 
-#include "server.h"
+#include "server/server.h"
 
-#include "ClientConnection.h"
+#include "server/ClientConnection.h"
 
-#include "../http/HttpParser.h"
-#include "../http/HttpResponse.h"
+#include "http/HttpParser.h"
+#include "http/HttpResponse.h"
 
 #include <sys/types.h>
 #include <sys/socket.h>
@@ -17,18 +17,24 @@
 
 using namespace std;
 
-Server::Server()
-    : serverSocket(-1) {
+Server::Server(const std::string &root)
+    : serverSocket(-1),
+      documentRoot(root),
+      staticFileServer(root)
+{
 }
 
-Server::~Server() {
-    if (serverSocket >= 0) {
+Server::~Server()
+{
+    if (serverSocket >= 0)
+    {
         ::close(serverSocket);
         serverSocket = -1;
     }
 }
 
-bool Server::start(int port) {
+bool Server::start(int port)
+{
     addrinfo hints{}, *result = nullptr;
 
     hints.ai_family = AF_UNSPEC;
@@ -41,24 +47,24 @@ bool Server::start(int port) {
         nullptr,
         portString.c_str(),
         &hints,
-        &result
-    );
+        &result);
 
-    if (status != 0) {
+    if (status != 0)
+    {
         cerr << "getaddrinfo failed: "
              << gai_strerror(status) << "\n";
         return false;
     }
 
-    for (addrinfo* current = result;
+    for (addrinfo *current = result;
          current != nullptr;
-         current = current->ai_next) {
+         current = current->ai_next)
+    {
 
         int listeningFd = socket(
             current->ai_family,
             current->ai_socktype,
-            current->ai_protocol
-        );
+            current->ai_protocol);
 
         if (listeningFd == -1)
             continue;
@@ -70,14 +76,13 @@ bool Server::start(int port) {
             SOL_SOCKET,
             SO_REUSEADDR,
             &yes,
-            sizeof(yes)
-        );
+            sizeof(yes));
 
         if (bind(
-            listeningFd,
-            current->ai_addr,
-            current->ai_addrlen
-        ) == 0) {
+                listeningFd,
+                current->ai_addr,
+                current->ai_addrlen) == 0)
+        {
 
             serverSocket = listeningFd;
             break;
@@ -88,12 +93,14 @@ bool Server::start(int port) {
 
     freeaddrinfo(result);
 
-    if (serverSocket == -1) {
+    if (serverSocket == -1)
+    {
         cerr << "Could not bind socket\n";
         return false;
     }
 
-    if (listen(serverSocket, 10) == -1) {
+    if (listen(serverSocket, 10) == -1)
+    {
         cerr << "listen failed: "
              << strerror(errno) << "\n";
 
@@ -109,17 +116,19 @@ bool Server::start(int port) {
     return true;
 }
 
-void Server::run() {
+void Server::run()
+{
 
-    while (true) {
+    while (true)
+    {
 
         int acceptedFd = accept(
             serverSocket,
             nullptr,
-            nullptr
-        );
+            nullptr);
 
-        if (acceptedFd == -1) {
+        if (acceptedFd == -1)
+        {
 
             if (errno == EINTR)
                 continue;
@@ -133,7 +142,8 @@ void Server::run() {
         // Ownership of acceptedFd transfers to client.
         ClientConnection client(acceptedFd);
 
-        if (!client.setReadTimeout(20, 0)) {
+        if (!client.setReadTimeout(20, 0))
+        {
             cerr << "Failed to configure receive timeout\n";
             continue;
         }
@@ -144,30 +154,34 @@ void Server::run() {
     }
 }
 
-void Server::handleClient(ClientConnection& client) {
+void Server::handleClient(ClientConnection &client)
+{
 
     HttpParser parser;
 
     char buffer[4096];
 
-    while (true) {
+    while (true)
+    {
 
         ssize_t bytesRead = client.receive(
             buffer,
-            sizeof(buffer)
-        );
+            sizeof(buffer));
 
         // Client disconnected gracefully.
-        if (bytesRead == 0) {
+        if (bytesRead == 0)
+        {
             cout << "Client disconnected\n";
             return;
         }
 
         // Handle receive errors.
-        if (bytesRead < 0) {
+        if (bytesRead < 0)
+        {
 
             // Receive timeout.
-            if (errno == EAGAIN || errno == EWOULDBLOCK) {
+            if (errno == EAGAIN || errno == EWOULDBLOCK)
+            {
 
                 cerr << "Client request timed out\n";
 
@@ -180,7 +194,8 @@ void Server::handleClient(ClientConnection& client) {
             }
 
             // Interrupted system call.
-            if (errno == EINTR) {
+            if (errno == EINTR)
+            {
                 continue;
             }
 
@@ -193,16 +208,17 @@ void Server::handleClient(ClientConnection& client) {
 
         // Feed received data into the parser.
         ParseResult result = parser.feed(
-            string(buffer, static_cast<size_t>(bytesRead))
-        );
+            string(buffer, static_cast<size_t>(bytesRead)));
 
         // Request is incomplete. Wait for more data.
-        if (result == ParseResult::Incomplete) {
+        if (result == ParseResult::Incomplete)
+        {
             continue;
         }
 
         // Malformed HTTP request.
-        if (result == ParseResult::BadRequest) {
+        if (result == ParseResult::BadRequest)
+        {
 
             HttpResponse response =
                 HttpResponse::badRequest();
@@ -213,51 +229,96 @@ void Server::handleClient(ClientConnection& client) {
         }
 
         // Request is complete.
-        const HttpRequest& request =
+        const HttpRequest &request =
             parser.getRequest();
 
+        // this is where i think the staticfileserving logic will go
+
         HttpResponse response;
+        // and in the response i need to make sure the response is correct files
 
         // Method validation.
         if (request.method != "GET" &&
             request.method != "HEAD" &&
-            request.method != "POST") {
+            request.method != "POST")
+        {
 
             response =
                 HttpResponse::methodNotAllowed();
         }
 
         // Route handling.
-        else if (request.target == "/hello") {
+        else if (request.target == "/hello")
+        {
 
-            if (request.method == "POST") {
-
-                response = HttpResponse::ok(
-                    "POST received: " + request.body
-                );
-
-            } else {
+            if (request.method == "POST")
+            {
 
                 response = HttpResponse::ok(
-                    "Hello from the HTTP server!\n"
-                );
+                    "POST received: " + request.body);
+            }
+            else
+            {
+
+                response = HttpResponse::ok(
+                    "Hello from the HTTP server!\n");
             }
         }
+        // file serving
+        else if (request.method == "GET" || request.method == "HEAD")
+        {
+            StaticFileResult file =
+                staticFileServer.serve(request.target);
 
+            string statusText;
+
+            switch (file.statusCode)
+            {
+                case 200:
+                    statusText = "OK";
+                    break;
+
+                case 400:
+                    statusText = "Bad Request";
+                    break;
+
+                case 403:
+                    statusText = "Forbidden";
+                    break;
+
+                case 404:
+                    statusText = "Not Found";
+                    break;
+
+                case 500:
+                    statusText = "Internal Server Error";
+                    break;
+
+                default:
+                    statusText = "Internal Server Error";
+                    file.statusCode = 500;
+                    file.contentType = "text/plain";
+                    file.body = "500 Internal Server Error\n";
+            }
+
+            response.setStatus(file.statusCode, statusText);
+            response.setHeader("Content-Type", file.contentType);
+            response.setBody(file.body);
+        }
         // Unknown route.
-        else {
-
+        else
+        {
             response =
                 HttpResponse::notFound();
         }
 
         // HEAD must not include a response body.
         string responseData = response.toString(
-            request.method == "HEAD"
-        );
+            request.method == "HEAD");
 
         // Send the complete response.
-        if (!client.sendAll(responseData)) {
+        if (!client.sendAll(responseData))
+        {
 
             cerr << "Failed to send response: "
                  << strerror(errno) << "\n";
