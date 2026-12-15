@@ -1,8 +1,8 @@
-# MiniHttp
+# Tern
 
 **A lightweight HTTP server built from scratch in C++**
 
-MiniHttp is a systems programming project focused on understanding and implementing the fundamentals of HTTP servers, TCP networking, request processing, concurrency, and static file delivery.
+Tern is a systems programming project focused on understanding and implementing the fundamentals of HTTP servers, TCP networking, request processing, concurrency, and static file delivery.
 
 Instead of relying on high-level web frameworks, MiniHttp is built directly on top of TCP sockets using C++. It aims to provide a modular, lightweight server architecture with explicit resource management, structured request handling, and support for concurrent client connections.
 
@@ -35,7 +35,7 @@ The project is developed incrementally, with an emphasis on understanding the un
 
 An HTTP server sits between clients and application resources. It accepts incoming TCP connections, interprets HTTP requests, determines how those requests should be handled, and sends appropriate responses.
 
-MiniHttp implements this workflow from the ground up.
+Tern implements this workflow from the ground up.
 
 The project explores several important systems engineering concepts:
 
@@ -104,7 +104,7 @@ The primary objective is to build a functional HTTP server while developing a de
 
 ## Architecture
 
-MiniHttp follows a modular architecture in which networking, HTTP processing, routing, static file handling, and concurrency are maintained as separate components.
+Tern follows a modular architecture in which networking, HTTP processing, routing, static file handling, and concurrency are maintained as separate components.
 
 ### Request Processing Flow
 
@@ -182,9 +182,9 @@ The thread pool separates connection acceptance from request processing, allowin
 ---
 
 ## Project Structure
-
+- Currently reorganizing directory structure into the below format.
 ```text
-MiniHttp/
+Tern/
 │
 ├── CMakeLists.txt
 │
@@ -281,9 +281,9 @@ Optional tools:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shauryaa108/MiniHttp.git
+git clone https://github.com/shauryaa108/Tern.git
 
-cd MiniHttp
+cd Tern
 ```
 
 ### 2. Configure the Project
@@ -324,14 +324,14 @@ If the document root is configured to use the sample website, the server should 
 
 ## Configuration
 
-MiniHttp supports the concept of a configurable document root.
+Tern supports the concept of a configurable document root.
 
 The document root defines the directory from which static resources are served.
 
 For example:
 
 ```text
-MiniHttp/
+Tern/
 ├── www/
 │   ├── index.html
 │   ├── style.css
@@ -367,7 +367,7 @@ Such requests must be rejected rather than allowing access to arbitrary filesyst
 
 ## Testing
 
-Testing is an important part of MiniHttp's development process.
+Testing is an important part of Tern's development process.
 
 The project separates testing into multiple layers.
 
@@ -411,7 +411,7 @@ ctest --output-on-failure
 
 ## Benchmarking
 
-MiniHttp includes a performance evaluation component to understand how the server behaves under different client loads.
+Tern includes a performance evaluation component to understand how the server behaves under different client loads.
 
 The goal is not just to measure requests per second, but also to understand how concurrency affects latency, throughput, and resource utilization.
 
@@ -455,7 +455,7 @@ Benchmark results and testing conditions are documented in:
 
 ## Design Decisions
 
-MiniHttp is being developed around a few important engineering principles.
+Tern is being developed around a few important engineering principles.
 
 ### 1. RAII-Based Resource Management
 
@@ -497,7 +497,7 @@ Throughput, latency percentiles, and resource consumption are considered when ev
 
 ## Development Roadmap
 
-MiniHttp is being developed through incremental milestones.
+Tern is being developed through incremental milestones.
 
 ### Phase 1 — HTTP Server Foundation
 
@@ -565,7 +565,7 @@ Detailed technical documentation is maintained separately from the main README.
 
 ## Limitations
 
-MiniHttp is an educational and systems-engineering project under active development. It is not intended to be a production-ready replacement for mature HTTP servers.
+Tern is an educational and systems-engineering project under active development. It is not intended to be a production-ready replacement for mature HTTP servers.
 
 Areas requiring further development and validation include:
 
@@ -593,6 +593,6 @@ GitHub: [@shauryaa108](https://github.com/shauryaa108)
 
 ## Repository
 
-[https://github.com/shauryaa108/MiniHttp](https://github.com/shauryaa108/MiniHttp)
+[https://github.com/shauryaa108/MiniHttp](https://github.com/shauryaa108/Tern)
 
 ---
