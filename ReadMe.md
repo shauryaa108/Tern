@@ -493,64 +493,6 @@ Performance improvements should be based on repeatable benchmarks rather than as
 
 Throughput, latency percentiles, and resource consumption are considered when evaluating architectural changes.
 
----
-
-## Development Roadmap
-
-Tern is being developed through incremental milestones.
-
-### Phase 1 — HTTP Server Foundation
-
-- [x] TCP socket creation and connection handling.
-- [x] HTTP request parsing foundation.
-- [x] HTTP response construction.
-- [x] Basic request method handling.
-- [x] RAII-based socket management.
-- [x] Error handling and connection cleanup.
-- [x] Static website serving.
-- [x] Configurable document root.
-
-### Phase 2 — Concurrency
-
-- [ ] Review and document the existing codebase.
-- [ ] Establish a sequential server benchmark.
-- [ ] Understand thread-per-connection architecture.
-- [ ] Implement concurrent connection handling.
-- [ ] Implement a bounded thread pool.
-- [ ] Add task queue management.
-- [ ] Test multiple simultaneous clients.
-- [ ] Handle worker shutdown and resource cleanup.
-- [ ] Benchmark concurrent workloads.
-
-### Phase 3 — Reliability and Performance
-
-- [ ] Improve request validation.
-- [ ] Improve error handling and logging.
-- [ ] Test malformed and incomplete requests.
-- [ ] Test connection timeouts.
-- [ ] Measure latency percentiles.
-- [ ] Measure throughput under different concurrency levels.
-- [ ] Evaluate CPU and memory consumption.
-- [ ] Document performance bottlenecks.
-
-### Phase 4 — Networking Improvements
-
-- [ ] Review blocking and non-blocking socket operations.
-- [ ] Explore `epoll` for Linux-based I/O multiplexing.
-- [ ] Investigate event-driven connection handling.
-- [ ] Compare thread-pool and event-driven architectures.
-- [ ] Evaluate high-concurrency workloads.
-
-### Phase 5 — Deployment and Documentation
-
-- [ ] Finalize the CMake build configuration.
-- [ ] Add Docker-based execution.
-- [ ] Improve structured logging.
-- [ ] Document architecture and design decisions.
-- [ ] Document benchmark methodology and results.
-- [ ] Add complete setup and usage instructions.
-
----
 
 ## Documentation
 
