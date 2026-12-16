@@ -4,7 +4,7 @@
 
 Tern is a systems programming project focused on understanding and implementing the fundamentals of HTTP servers, TCP networking, request processing, concurrency, and static file delivery.
 
-Instead of relying on high-level web frameworks, MiniHttp is built directly on top of TCP sockets using C++. It aims to provide a modular, lightweight server architecture with explicit resource management, structured request handling, and support for concurrent client connections.
+Instead of relying on high-level web frameworks, Tern is built directly on top of TCP sockets using C++. It aims to provide a modular, lightweight server architecture with explicit resource management, structured request handling, and support for concurrent client connections.
 
 The project is developed incrementally, with an emphasis on understanding the underlying engineering decisions, testing correctness, and measuring performance.
 
@@ -106,23 +106,22 @@ Tern follows a modular architecture in which networking, HTTP processing, routin
 ```text
                  HTTP Client
                       |
-                      |
-                TCP Connection
-                      |
-                      v
-               Socket Listener
+               TCP Connection
                       |
                       v
-               Client Connection
+                Socket Listener
                       |
                       v
-               HTTP Request Parser
+                Client Connection
+                      |
+                      v
+              HTTP Request Parser
                       |
                       v
                 Request Object
                       |
                       v
-                   Router
+                    Router
                       |
              +--------+--------+
              |                 |
@@ -135,10 +134,10 @@ Tern follows a modular architecture in which networking, HTTP processing, routin
                 HTTP Response
                       |
                       v
-                Socket Write
+                 Socket Write
                       |
                       v
-                   Client
+                    Client
 ```
 
 ### Concurrency Architecture
@@ -177,6 +176,7 @@ The thread pool separates connection acceptance from request processing, allowin
 ---
 
 ## Project Structure
+
 ```text
 Tern/
 │
@@ -229,7 +229,7 @@ Tern/
 | `thread_pool.cpp` | Worker threads and task execution. |
 | `logger.cpp` | Server logging and diagnostic information. |
 | `tests/` | Unit tests and integration tests. |
-| `www/` | Sample website served by MiniHttp. |
+| `www/` | Sample website served by Tern. |
 | `docs/` | Architecture, design decisions, and benchmark documentation. |
 
 ---
@@ -485,6 +485,7 @@ Performance improvements should be based on repeatable benchmarks rather than as
 
 Throughput, latency percentiles, and resource consumption are considered when evaluating architectural changes.
 
+---
 
 ## Documentation
 
@@ -527,6 +528,4 @@ GitHub: [@shauryaa108](https://github.com/shauryaa108)
 
 ## Repository
 
-[https://github.com/shauryaa108/MiniHttp](https://github.com/shauryaa108/Tern)
-
----
+[https://github.com/shauryaa108/Tern](https://github.com/shauryaa108/Tern)
