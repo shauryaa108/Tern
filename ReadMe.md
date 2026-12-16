@@ -8,8 +8,6 @@ Instead of relying on high-level web frameworks, MiniHttp is built directly on t
 
 The project is developed incrementally, with an emphasis on understanding the underlying engineering decisions, testing correctness, and measuring performance.
 
-> **Project Status:** Active Development
-
 ---
 
 ## Table of Contents
@@ -24,7 +22,6 @@ The project is developed incrementally, with an emphasis on understanding the un
 - [Testing](#testing)
 - [Benchmarking](#benchmarking)
 - [Design Decisions](#design-decisions)
-- [Development Roadmap](#development-roadmap)
 - [Documentation](#documentation)
 - [Limitations](#limitations)
 - [Author](#author)
@@ -49,7 +46,7 @@ The project explores several important systems engineering concepts:
 - Performance measurement through throughput and latency benchmarks.
 - Structured logging and error handling.
 
-The primary objective is to build a functional HTTP server while developing a deeper understanding of how network servers work internally.
+The primary objective was to build a functional HTTP server while developing a deeper understanding of how network servers work internally.
 
 ## Features
 
@@ -97,8 +94,6 @@ The primary objective is to build a functional HTTP server while developing a de
 - Signal handling for server shutdown.
 - Structured server logging.
 - Unit and integration testing.
-
-*Note: Features are being implemented incrementally. Refer to the project roadmap and source code for the current implementation status.*
 
 ---
 
@@ -182,7 +177,6 @@ The thread pool separates connection acceptance from request processing, allowin
 ---
 
 ## Project Structure
-- Currently reorganizing directory structure into the below format.
 ```text
 Tern/
 │
@@ -218,8 +212,6 @@ Tern/
 ├── docs/
 │   ├── benchmarks.md
 │   └── design.md
-│
-└── Dockerfile
 ```
 
 ### Component Responsibilities
