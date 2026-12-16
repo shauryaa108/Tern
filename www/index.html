@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4dd">
+  <meta name="description" content="Yash Goyal — computer science student and developer building web applications, AI projects and systems software.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <title>Yash Goyal — Developer</title>
+</head>
+<body>
+  <div class="site-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="avatar-wrap">
+          <img src="/assets/profile.jpg" alt="Yash Goyal" class="avatar">
+          <span class="status-dot" aria-label="Available"></span>
+        </div>
+        <p class="sidebar-name">Yash Goyal</p>
+        <p class="sidebar-role">Developer · IIIT Una</p>
+      </div>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="active" href="#profile">Profile</a>
+        <a href="#projects">My Projects</a>
+        <a href="#focus">What I do</a>
+        <a href="#contact">Contact me</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="social-row">
+          <a href="https://github.com/shauryaa108" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+          <a href="https://www.linkedin.com/in/yash-goyal108/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a href="https://leetcode.com/u/shauryaaaa108/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">LC</a>
+        </div>
+        <p>© <span id="year">2026</span> Yash Goyal</p>
+        <p>Built with curiosity & caffeine.</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <a class="pill pill-light mono-link" href="#profile">dev.yash.md <span>↗</span></a>
+        <a class="pill pill-dark" href="mailto:yashgoyal.ec@gmail.com">Get in touch <span>↗</span></a>
+      </header>
+
+      <section id="profile" class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow">PROFILE / 01</p>
+          <h1>Hi, I’m <span>Yash Goyal</span>.</h1>
+          <p class="hero-lede">I build things for the web, explore systems, and enjoy simplifying messy code.</p>
+          <div class="tags">
+            <span>Backend</span><span>Algorithms</span><span>System Design</span><span>AI Applications</span>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Developer terminal">
+          <div class="terminal-head"><i></i><i></i><i></i><span>~/yash</span></div>
+          <div class="terminal-body">
+            <p><b>$</b> whoami</p>
+            <p class="terminal-value">Yash Goyal</p>
+            <p><b>$</b> education</p>
+            <p class="terminal-value">B.Tech CSE @ IIIT Una</p>
+            <p><b>$</b> focus</p>
+            <p class="terminal-value">Backend · Systems · AI</p>
+            <p><b>$</b> status <span class="cursor"></span></p>
+            <p class="terminal-value">Building. Learning. Iterating.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro section">
+        <p>I’m a computer science student interested in core backend fundamentals, system design, and building useful products. I like learning by implementing — understanding how things work under the hood, testing the edges, and improving them one iteration at a time.</p>
+      </section>
+
+      <section id="projects" class="projects-section section">
+        <div class="projects-heading">
+          <p class="eyebrow">SELECTED WORK / 02</p>
+          <div class="projects-intro">
+            <h2>Things I’ve built.</h2>
+            <p>Five projects across systems programming, AI, desktop productivity, SEO tooling and interactive data.</p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="/assets/projects/http-server.svg" alt="Terminal showing an HTTP server response">
+              <span class="project-number">01</span><span class="project-category">SYSTEMS / C++</span>
+            </div>
+            <div class="project-content">
+              <h3>HTTP Server</h3>
+              <p class="project-description">A custom HTTP server written completely in C++. Built as a systems and system-design project to serve and host this portfolio website.</p>
+              <div class="project-tech"><span>C++</span><span>TCP Sockets</span><span>HTTP</span><span>System Design</span></div>
+              <div class="project-actions"><a class="project-github" href="https://github.com/shauryaa108/HTTP" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="/assets/projects/authensight.png" alt="AuthenSight AI project preview">
+              <span class="project-number">02</span><span class="project-category">AI / DEEPFAKE DETECTION</span>
+            </div>
+            <div class="project-content">
+              <h3>AuthenSight AI</h3>
+              <p class="project-description">A deepfake detection model that accepts both images and videos. Reported accuracy: 98% on the trained dataset and 60% on real-world data.</p>
+              <div class="project-tech"><span>Deep Learning</span><span>Image Analysis</span><span>Video Input</span></div>
+              <div class="project-actions"><a class="project-github" href="https://github.com/shauryaa108/AuthenSight-AI" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="/assets/projects/orbit.svg" alt="Orbit daily task manager interface illustration">
+              <span class="project-number">03</span><span class="project-category">DESKTOP / PRODUCTIVITY</span>
+            </div>
+            <div class="project-content">
+              <h3>Orbit</h3>
+              <p class="project-description">A desktop productivity application integrating the Notion API to manage daily tasks, with a companion widget for keeping priorities visible.</p>
+              <div class="project-tech"><span>Desktop App</span><span>Notion API</span><span>Task Management</span><span>Widget</span></div>
+              <div class="project-actions"><a class="project-github" href="https://github.com/shauryaa108/Orbit" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="/assets/projects/markuplens.png" alt="MarkupLens project preview">
+              <span class="project-number">04</span><span class="project-category">SEO / WEB TOOL</span>
+            </div>
+            <div class="project-content">
+              <h3>MarkupLens</h3>
+              <p class="project-description">A no-login SEO inspection tool that reads website headers and surfaces useful page information. It works with most websites; some, including Claude and ChatGPT, restrict access.</p>
+              <div class="project-tech"><span>SEO</span><span>Website Analysis</span><span>HTTP Headers</span><span>Cheerio</span></div>
+              <div class="project-actions"><a class="project-github" href="https://github.com/shauryaa108/MarkupLens" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <img src="/assets/projects/datamark.svg" alt="Interactive data visualization illustration">
+              <span class="project-number">05</span><span class="project-category">DATA / INTERACTIVE APP</span>
+            </div>
+            <div class="project-content">
+              <h3>DataMark</h3>
+              <p class="project-description">An interactive application built around the Gapminder dataset, making it possible to explore and engage with development data visually.</p>
+              <div class="project-tech"><span>Interactive App</span><span>Gapminder Dataset</span><span>Data Visualization</span></div>
+              <div class="project-actions"><a class="project-github" href="https://github.com/shauryaa108/DATAMARK" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="focus" class="focus-section section">
+        <p class="eyebrow">CURRENT INTERESTS / 03</p>
+        <h2>Curious about how things work.</h2>
+        <div class="focus-grid">
+          <div><span class="focus-index">01</span><h3>Backend engineering</h3><p>HTTP, APIs, databases, networking and the fundamentals behind reliable services.</p></div>
+          <div><span class="focus-index">02</span><h3>Systems & design</h3><p>Learning through implementation, architecture decisions, performance and trade-offs.</p></div>
+          <div><span class="focus-index">03</span><h3>Applied AI</h3><p>Exploring practical AI applications and how models behave beyond controlled datasets.</p></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section section">
+        <p class="eyebrow">CONTACT / 04</p>
+        <h2>Let’s build something.</h2>
+        <p>Have an interesting idea, opportunity, or just want to talk about technology?</p>
+        <a class="pill pill-dark" href="mailto:yashgoyal.ec@gmail.com">Send me an email <span>↗</span></a>
+        <div class="contact-links"><a href="https://github.com/shauryaa108" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/yash-goyal108/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://leetcode.com/u/shauryaaaa108/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></div>
+      </section>
+
+      <footer class="page-footer"><span>Yash Goyal</span><span>Designed to be simple. Built to keep evolving.</span></footer>
+    </main>
+  </div>
+  <script src="/script.js" defer></script>
+</body>
+</html>
