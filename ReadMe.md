@@ -307,7 +307,7 @@ The server's listening port and document root depend on the configured server op
 Once the server starts, access it through a browser or use curl:
 
 ```bash
-curl http://localhost:4221/
+curl http://localhost:8080/
 ```
 
 If the document root is configured to use the sample website, the server should return the corresponding static resource.
@@ -412,7 +412,7 @@ The goal is not just to measure requests per second, but also to understand how 
 **ApacheBench**
 
 ```bash
-ab -n 10000 -c 10 http://localhost:4221/
+ab -n 10000 -c 10 http://localhost:8080/
 ```
 
 Where:
@@ -423,7 +423,7 @@ Where:
 **hey**
 
 ```bash
-hey -n 10000 -c 50 http://localhost:4221/
+hey -n 10000 -c 50 http://localhost:8080/
 ```
 
 ### Performance Metrics
